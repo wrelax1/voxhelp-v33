@@ -16596,7 +16596,7 @@ if (buttonMode === "image") {
 
 	Accéder à l'application ici :
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	Sur IPHONE / IPAD
 
@@ -16683,7 +16683,7 @@ if (buttonMode === "image") {
 
 	Open the application here:
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	On IPHONE / IPAD
 
@@ -16770,7 +16770,7 @@ if (buttonMode === "image") {
 
 	Öffnen Sie die Anwendung hier:
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	Auf IPHONE / IPAD
 
@@ -16857,7 +16857,7 @@ if (buttonMode === "image") {
 
 	Acceda all'applicazione qui:
 
-	https://wrelax1.github.io/voxhelp-3/
+	https://wrelax1.github.io/voxhelp-v33/
 
 	Su IPHONE / IPAD
 
