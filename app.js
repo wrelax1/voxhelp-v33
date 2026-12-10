@@ -16987,10 +16987,70 @@ if (buttonMode === "image") {
 			shareEmailSubject;
 
 
-		document.getElementById(
-			"sharePreviewBody"
-		).textContent =
-			shareEmailBody;
+const previewBody =
+			document.getElementById("sharePreviewBody");
+
+		previewBody.replaceChildren();
+
+		const lines = shareEmailBody.split(/\r?\n/);
+
+		lines.forEach(function(line, index) {
+
+			const isHeading =
+				line === line.toUpperCase() &&
+				line !== line.toLowerCase();
+
+			const isPlatform =
+				/^(Sur|On|Auf|Su) (ANDROID|IPHONE \/ IPAD)$/.test(line);
+
+			const isClosing =
+				index === lines.length - 1 &&
+				line.trim() !== "";
+
+			if (line === "https://wrelax1.github.io/voxhelp-v33/") {
+
+				const link = document.createElement("a");
+
+				link.href = line;
+				link.textContent = line;
+				link.target = "_blank";
+				link.rel = "noopener noreferrer";
+				link.style.color = "#1565c0";
+				link.style.textDecoration = "underline";
+				link.style.fontWeight = "bold";
+
+				previewBody.appendChild(link);
+
+			} else if (
+				isHeading ||
+				isPlatform ||
+				isClosing
+			) {
+
+				const strong =
+					document.createElement("strong");
+
+				strong.textContent = line;
+
+				previewBody.appendChild(strong);
+
+			} else {
+
+				previewBody.appendChild(
+					document.createTextNode(line)
+				);
+
+			}
+
+			if (index < lines.length - 1) {
+
+				previewBody.appendChild(
+					document.createTextNode("\n")
+				);
+
+			}
+
+		});
 
 
 		preview.classList.remove(
