@@ -16566,7 +16566,7 @@ if (buttonMode === "image") {
 
 	• Une connexion Internet est nécessaire uniquement pour la première installation et pour les éventuelles mises à jour ultérieures.
 
-	• L'application est peu gourmande en stockage : moins de 5 Mo.
+	• L'application est peu gourmande en stockage.
 
 	• Après son installation, l'application peut fonctionner sans connexion Internet.
 
@@ -16653,7 +16653,7 @@ if (buttonMode === "image") {
 
 	• An Internet connection is required only for the initial installation and for future updates.
 
-	• The application uses very little storage: less than 5 MB.
+	• The application uses very little storage.
 
 	• Once installed, the application can work without an Internet connection.
 
@@ -16740,7 +16740,7 @@ if (buttonMode === "image") {
 
 	• Eine Internetverbindung ist nur für die erste Installation und für spätere Aktualisierungen erforderlich.
 
-	• Die Anwendung benötigt sehr wenig Speicherplatz: weniger als 5 MB.
+	• Die Anwendung benötigt sehr wenig Speicherplatz.
 
 	• Nach der Installation kann die Anwendung ohne Internetverbindung verwendet werden.
 
@@ -16827,7 +16827,7 @@ if (buttonMode === "image") {
 
 	• Una connessione Internet è necessaria solo per la prima installazione e per gli eventuali aggiornamenti futuri.
 
-	• L'applicazione occupa pochissimo spazio: meno di 5 MB.
+	• L'applicazione occupa pochissimo spazio.
 
 	• Dopo l'installazione, l'applicazione può funzionare senza connessione Internet.
 
@@ -16966,7 +16966,13 @@ if (buttonMode === "image") {
 			emailTranslation.subject;
 
 		shareEmailBody =
-			emailTranslation.body;
+					emailTranslation.body
+						.replace(/^[\t ]+/gm, "")
+						.trim()
+						.replace(
+							/\r?\n\r?\n/,
+							"\n\nhttps://wrelax1.github.io/voxhelp-v33/\n\n"
+						);
 
 
 		document.getElementById(
