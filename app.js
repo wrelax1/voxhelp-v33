@@ -12313,40 +12313,11 @@ Object.assign(WRITE_TRANSLATIONS, {
 		}
 
 		if (
-			part === "year"
+			part === "year" &&
+			planningDateYear.length < 4
 		) {
-
-			if (
-				planningDateYear.length === 4
-			) {
-				planningDateYear =
-					"";
-			}
-
 			planningDateYear +=
 				digit;
-
-			if (
-				planningDateYear.length === 2
-			) {
-
-				const shortYear =
-					Number(
-						planningDateYear
-					);
-
-				if (
-					shortYear <= 29
-				) {
-					planningDateYear =
-						"20" +
-						planningDateYear;
-				} else {
-					planningDateYear =
-						"19" +
-						planningDateYear;
-				}
-			}
 		}
 
 		updatePlanningDateDisplays();

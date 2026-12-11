@@ -1576,3 +1576,16 @@ button:focus-visible {
 .voice-installation-help[hidden] {
     display: none;
 }
+
+.action-button-green {
+	background-color: #cfeec6 !important;
+	border: 1px solid #9fce95 !important;
+}
+
+.action-button-green:hover {
+	background-color: #c3e7b9 !important;
+}
+
+.action-button-green:active {
+	background-color: #b7dfaC !important;
+}
