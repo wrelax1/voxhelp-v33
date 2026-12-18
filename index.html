@@ -2683,11 +2683,21 @@
     if (!isProduction || !crypto.subtle || !crypto.randomUUID) return;
 
     try {
+
         const today = new Date().toISOString().slice(0, 10);
-        const dayKey = "voxhelp-activity-day-v1";
+
+        const installed =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            navigator.standalone === true;
+
+        const dayKey = installed
+            ? "voxhelp-activity-day-installed-v1"
+            : "voxhelp-activity-day-browser-v1";
+
         const deviceKey = "voxhelp-activity-device-v1";
 
         if (localStorage.getItem(dayKey) === today) return;
+
 
         let deviceId = localStorage.getItem(deviceKey);
 
@@ -2733,10 +2743,6 @@
             : /Mobi|iPhone|iPod|Android/i.test(userAgent)
                 ? "mobile"
                 : "desktop";
-
-        const installed =
-            window.matchMedia("(display-mode: standalone)").matches ||
-            navigator.standalone === true;
 
         const response = await fetch(
             "https://voxhelp-stats.wwinfried.workers.dev/activity",

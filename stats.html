@@ -160,11 +160,14 @@
             VoxHelp
         </div>
 
-        <h1>Statistiques d’installation</h1>
+
+        <h1>Statistiques VoxHelp</h1>
 
         <div class="subtitle">
-            Compteur global des installations détectées de VoxHelp.
+            Installations détectées et activité de VoxHelp
+            en mode application installée ou navigateur web.
         </div>
+
 
         <div class="counter-box">
 
@@ -191,18 +194,72 @@
         ></div>
 
 
+
         <div class="counter-box">
 
             <div class="label">
-                Utilisation de VoxHelp
+                Applications installées actives
             </div>
 
-            <div id="active7dCount" class="number">
+            <div id="installed7dCount" class="number"
+                 style="margin-top: 24px;">
                 —
             </div>
 
             <div class="note">
-                Appareils actifs sur 7 jours
+                7 derniers jours
+            </div>
+
+            <div id="installed30dCount" class="number"
+                 style="margin-top: 28px;">
+                —
+            </div>
+
+            <div class="note">
+                30 derniers jours
+            </div>
+
+        </div>
+
+        <div class="counter-box">
+
+            <div class="label">
+                Consultations dans un navigateur
+            </div>
+
+            <div id="browser7dCount" class="number"
+                 style="margin-top: 24px;">
+                —
+            </div>
+
+            <div class="note">
+                Identifiants actifs sur 7 jours
+            </div>
+
+            <div id="browser30dCount" class="number"
+                 style="margin-top: 28px;">
+                —
+            </div>
+
+            <div class="note">
+                Identifiants actifs sur 30 jours
+            </div>
+
+        </div>
+
+        <div class="counter-box">
+
+            <div class="label">
+                Total des identifiants actifs distincts
+            </div>
+
+            <div id="active7dCount" class="number"
+                 style="margin-top: 24px;">
+                —
+            </div>
+
+            <div class="note">
+                7 derniers jours
             </div>
 
             <div id="active30dCount" class="number"
@@ -211,7 +268,12 @@
             </div>
 
             <div class="note">
-                Appareils actifs sur 30 jours
+                30 derniers jours
+            </div>
+
+            <div class="note">
+                Sans double comptage d'un même identifiant
+                entre les deux modes d'utilisation.
             </div>
 
         </div>
@@ -227,13 +289,13 @@
             </div>
 
             <div class="note">
-                Nombre d'appareils actifs par jour
+                Nombre d'identifiants actifs par jour
             </div>
         </div>
 
         <div class="counter-box">
             <div class="label">
-                Répartition des utilisateurs
+                Répartition des identifiants actifs
             </div>
 
             <div class="note" style="margin-top: 24px;">
@@ -264,7 +326,9 @@
 
             <a
                 class="button"
-                href="https://wrelax1.github.io/voxhelp-3/"
+
+                href="https://wrelax1.github.io/voxhelp-v33/"
+
             >
                 Ouvrir VoxHelp
             </a>
@@ -300,6 +364,7 @@ fetch(
 });
 
 
+
 /* STATISTIQUES D'UTILISATION VOXHELP */
 
 fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
@@ -310,19 +375,45 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
     return response.json();
 })
 .then(function (data) {
-    document.getElementById('active7dCount').textContent =
-        Number.isInteger(data.active_7d) && data.active_7d >= 0
-            ? data.active_7d
-            : '—';
 
-    document.getElementById('active30dCount').textContent =
-        Number.isInteger(data.active_30d) && data.active_30d >= 0
-            ? data.active_30d
-            : '—';
+    const counters = {
+        installed7dCount: data.installed_active_7d,
+        installed30dCount: data.installed_active_30d,
+        browser7dCount: data.browser_active_7d,
+        browser30dCount: data.browser_active_30d,
+        active7dCount: data.active_7d,
+        active30dCount: data.active_30d
+    };
+
+    Object.entries(counters).forEach(function ([id, value]) {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent =
+                Number.isInteger(value) && value >= 0
+                    ? value
+                    : '—';
+        }
+    });
+
 })
 .catch(function () {
-    document.getElementById('active7dCount').textContent = '—';
-    document.getElementById('active30dCount').textContent = '—';
+
+    [
+        'installed7dCount',
+        'installed30dCount',
+        'browser7dCount',
+        'browser30dCount',
+        'active7dCount',
+        'active30dCount'
+    ].forEach(function (id) {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = '—';
+        }
+    });
+
 });
 
 
@@ -558,7 +649,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
                 'border-radius:2px 2px 0 0;';
 
             bar.title =
-                day + ' : ' + value + ' appareil(s) actif(s)';
+                day + ' : ' + value + ' identifiant(s) actif(s)';
 
             column.appendChild(bar);
             bars.appendChild(column);
