@@ -1,341 +1,90 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>VoxHelp - Statistiques</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background:
-                linear-gradient(180deg, #f5f7fb 0%, #eef2f7 100%);
-            color: #202124;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .stats-card {
-            width: 100%;
-            max-width: 680px;
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
-            padding: 40px 28px;
-            text-align: center;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            margin-bottom: 16px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: #eef4ff;
-            color: #2952a3;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 40px;
-            line-height: 1.1;
-        }
-
-        .subtitle {
-            margin: 14px auto 0;
-            max-width: 520px;
-            font-size: 18px;
-            line-height: 1.5;
-            color: #5f6368;
-        }
-
-        .counter-box {
-            margin: 34px auto 0;
-            padding: 28px 20px;
-            max-width: 420px;
-            background: #f8fafc;
-            border: 1px solid #e7ebf0;
-            border-radius: 20px;
-        }
-
-        .number {
-            margin: 0;
-            font-size: 84px;
-            line-height: 1;
-            font-weight: bold;
-            color: #1f3f8f;
-        }
-
-        .label {
-            margin-top: 14px;
-            font-size: 22px;
-            font-weight: bold;
-            color: #202124;
-        }
-
-        .note {
-            margin-top: 10px;
-            font-size: 15px;
-            line-height: 1.5;
-            color: #5f6368;
-        }
-
-        .update {
-            margin-top: 28px;
-            font-size: 14px;
-            color: #777;
-        }
-
-        .actions {
-            margin-top: 28px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 14px 22px;
-            border-radius: 14px;
-            background: #202124;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        .button:hover {
-            background: #111214;
-        }
-
-        @media (max-width: 640px) {
-
-            .stats-card {
-                padding: 30px 20px;
-                border-radius: 20px;
-            }
-
-            h1 {
-                font-size: 32px;
-            }
-
-            .subtitle {
-                font-size: 16px;
-            }
-
-            .number {
-                font-size: 68px;
-            }
-
-            .label {
-                font-size: 19px;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoxHelp - Statistiques</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; font: 16px/1.4 Arial, sans-serif; color: #202124; background: #eef2f7; }
+    .stats-card { max-width: 800px; margin: 0 auto; padding: 16px; background: white; border-radius: 16px; box-shadow: 0 4px 20px #172c5012; }
+    h1 { font-size: clamp(23px, 5vw, 30px); margin: 0; text-align: center; }
+    h2 { font-size: 17px; margin: 0 0 8px; }
+    .update { text-align: center; font-size: 12px; color: #5f6368; margin: 4px 0 12px; }
+    .install { display: flex; align-items: center; gap: 14px; background: #eef4ff; padding: 10px 14px; border-radius: 10px; }
+    .install strong { font-size: 36px; line-height: 1; color: #1f3f8f; }
+    .note { font-size: 12px; color: #5f6368; margin: 5px 0 0; }
+    section { margin-top: 14px; min-width: 0; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { padding: 8px 4px; border-bottom: 1px solid #e4e9f0; text-align: right; }
+    th:first-child, td:first-child { text-align: left; width: 54%; }
+    th { font-size: 13px; }
+    td { font-size: 14px; }
+    td:not(:first-child) { font-size: 23px; font-weight: bold; color: #1f3f8f; font-variant-numeric: tabular-nums; }
+    tbody tr:last-child { background: #eef4ff; font-weight: bold; }
+    .panel { border: 1px solid #e4e9f0; border-radius: 10px; padding: 10px; }
+    #activityChart { min-width: 0; }
+    .distribution { font-size: 14px; overflow-wrap: anywhere; }
+    details { border-bottom: 1px solid #e4e9f0; }
+    summary { display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; font-size: 15px; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '▾'; color: #1f3f8f; }
+    details[open] summary::after { content: '▴'; }
+    summary strong { margin-left: auto; color: #1f3f8f; }
+    .city-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 20px 4px 10px; font-size: 14px; overflow-wrap: anywhere; }
+    .button { display: block; text-align: center; padding: 12px; border-radius: 10px; background: #202124; color: white; text-decoration: none; font-weight: bold; margin-top: 14px; }
+    summary:focus-visible, .button:focus-visible { outline: 3px solid #2952a3; outline-offset: 2px; }
+    @media (min-width: 650px) {
+        body { padding: 20px; }
+        .stats-card { padding: 24px; }
+        .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    }
+    @media (max-width: 360px) { body { padding: 5px; } .stats-card { padding: 10px; } .panel { padding: 7px; } }
+</style>
 </head>
-
 <body>
-
-    <div class="stats-card">
-
-        <div class="eyebrow">
-            VoxHelp
-        </div>
-
-
-        <h1>Statistiques VoxHelp</h1>
-
-        <div class="subtitle">
-            Installations détectées et activité de VoxHelp
-            en mode application installée ou navigateur web.
-        </div>
-
-
-        <div class="counter-box">
-
-            <div
-                id="installCount"
-                class="number"
-            >
-                …
-            </div>
-
-            <div class="label">
-                installations détectées
-            </div>
-
-            <div class="note">
-                Total cumulé affiché par le compteur public.
-            </div>
-
-        </div>
-
-        <div
-            id="updateTime"
-            class="update"
-        ></div>
-
-
-
-        <div class="counter-box">
-
-            <div class="label">
-                Applications installées actives
-            </div>
-
-            <div id="installed7dCount" class="number"
-                 style="margin-top: 24px;">
-                —
-            </div>
-
-            <div class="note">
-                7 derniers jours
-            </div>
-
-            <div id="installed30dCount" class="number"
-                 style="margin-top: 28px;">
-                —
-            </div>
-
-            <div class="note">
-                30 derniers jours
-            </div>
-
-        </div>
-
-        <div class="counter-box">
-
-            <div class="label">
-                Consultations dans un navigateur
-            </div>
-
-            <div id="browser7dCount" class="number"
-                 style="margin-top: 24px;">
-                —
-            </div>
-
-            <div class="note">
-                Identifiants actifs sur 7 jours
-            </div>
-
-            <div id="browser30dCount" class="number"
-                 style="margin-top: 28px;">
-                —
-            </div>
-
-            <div class="note">
-                Identifiants actifs sur 30 jours
-            </div>
-
-        </div>
-
-        <div class="counter-box">
-
-            <div class="label">
-                Total des identifiants actifs distincts
-            </div>
-
-            <div id="active7dCount" class="number"
-                 style="margin-top: 24px;">
-                —
-            </div>
-
-            <div class="note">
-                7 derniers jours
-            </div>
-
-            <div id="active30dCount" class="number"
-                 style="margin-top: 28px;">
-                —
-            </div>
-
-            <div class="note">
-                30 derniers jours
-            </div>
-
-            <div class="note">
-                Sans double comptage d'un même identifiant
-                entre les deux modes d'utilisation.
-            </div>
-
-        </div>
-
-        <div class="counter-box">
-            <div class="label">
-                Activité des 30 derniers jours
-            </div>
-
-            <div id="activityChart"
-                 style="margin-top: 24px;">
-                —
-            </div>
-
-            <div class="note">
-                Nombre d'identifiants actifs par jour
-            </div>
-        </div>
-
-        <div class="counter-box">
-            <div class="label">
-                Répartition des identifiants actifs
-            </div>
-
-            <div class="note" style="margin-top: 24px;">
-                <strong>Pays</strong>
-            </div>
-            <div id="countriesStats" class="note">
-                —
-            </div>
-
-            <div class="note" style="margin-top: 24px;">
-                <strong>Langues</strong>
-            </div>
-            <div id="languagesStats" class="note">
-                —
-            </div>
-
-            <div class="note" style="margin-top: 24px;">
-                <strong>Types d'appareils</strong>
-            </div>
-            <div id="deviceTypesStats" class="note">
-                —
-            </div>
-        </div>
-
-        <div class="actions">
-
-
-
-            <a
-                class="button"
-
-                href="https://wrelax1.github.io/voxhelp-v33/"
-
-            >
-                Ouvrir VoxHelp
-            </a>
-        </div>
-
+<main class="stats-card">
+    <h1>Statistiques VoxHelp</h1>
+    <div id="updateTime" class="update" aria-live="polite"></div>
+    <div class="install">
+        <strong id="installCount">…</strong>
+        <div><b>Installations détectées</b><p class="note">Total cumulé du compteur public.</p></div>
     </div>
-
+    <section aria-label="Activité">
+        <table>
+            <thead><tr><th scope="col">Activité</th><th scope="col">7 jours</th><th scope="col">30 jours</th></tr></thead>
+            <tbody>
+                <tr><td>Applications installées</td><td id="installed7dCount">—</td><td id="installed30dCount">—</td></tr>
+                <tr><td>Navigateurs web</td><td id="browser7dCount">—</td><td id="browser30dCount">—</td></tr>
+                <tr><td>Total distinct</td><td id="active7dCount">—</td><td id="active30dCount">—</td></tr>
+            </tbody>
+        </table>
+        <p class="note">Identifiants actifs ; total sans double comptage entre les deux modes.</p>
+    </section>
+    <section class="panel">
+        <h2>Activité des 30 derniers jours</h2>
+        <div id="activityChart">—</div>
+        <p class="note">Identifiants actifs par jour.</p>
+    </section>
+    <div class="lower-grid">
+        <section class="panel">
+            <h2>Pays et villes</h2>
+            <div id="citiesStats">—</div>
+            <p class="note">Toucher un pays pour afficher ses villes.</p>
+        </section>
+        <div>
+            <section class="panel">
+                <h2>Types d’appareils</h2>
+                <div id="deviceTypesStats" class="distribution">—</div>
+            </section>
+            <section class="panel">
+                <h2>Langues</h2>
+                <div id="languagesStats" class="distribution">—</div>
+            </section>
+        </div>
+    </div>
+    <a class="button" href="https://wrelax1.github.io/voxhelp-v33/">Ouvrir VoxHelp</a>
+</main>
 <script>
 
 fetch(
@@ -367,13 +116,15 @@ fetch(
 
 /* STATISTIQUES D'UTILISATION VOXHELP */
 
-fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
+const activityRequest = fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 .then(function (response) {
     if (!response.ok) {
         throw new Error('Statistiques indisponibles');
     }
     return response.json();
-})
+});
+
+activityRequest
 .then(function (data) {
 
     const counters = {
@@ -419,13 +170,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 
 /* RÉPARTITIONS DES UTILISATEURS VOXHELP */
 
-fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
-.then(function(response) {
-    if (!response.ok) {
-        throw new Error('Statistiques indisponibles');
-    }
-    return response.json();
-})
+activityRequest
 .then(function(data) {
 
     function displayDistribution(elementId, items, key) {
@@ -434,7 +179,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 
         if (!Array.isArray(items) || items.length === 0) {
             element.textContent =
-                'Aucunes données disponibles';
+                'Aucune donnée disponible';
             return;
         }
 
@@ -457,135 +202,51 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
     }
 
 
-    displayDistribution('countriesStats', data.countries, 'country');
 
-    // VILLES DES APPAREILS ACTIFS PAR PAYS
-    const countriesElement = document.getElementById('countriesStats');
 
-    if (countriesElement) {
-
-        let citiesElement = document.getElementById('citiesStats');
-
-        if (!citiesElement) {
-            citiesElement = document.createElement('div');
-            citiesElement.id = 'citiesStats';
-            citiesElement.className = 'note';
-            citiesElement.style.marginTop = '24px';
-            countriesElement.after(citiesElement);
-        }
-
-        citiesElement.replaceChildren();
-
-        const title = document.createElement('strong');
-        title.textContent = 'Villes';
-        citiesElement.appendChild(title);
-
-        const cities = Array.isArray(data.cities)
-            ? data.cities
-            : [];
-
-        const grouped = new Map();
-
-        cities.forEach(function(item) {
-
-            const country = String(item.country || 'unknown');
-
-            if (!grouped.has(country)) {
-                grouped.set(country, []);
-            }
-
-            grouped.get(country).push(item);
+    const geo = document.getElementById('citiesStats');
+    geo.replaceChildren();
+    const countries = new Map();
+    (Array.isArray(data.countries) ? data.countries : []).forEach(item => {
+        countries.set(String(item.country || 'unknown'), {count: item.devices, cities: []});
+    });
+    (Array.isArray(data.cities) ? data.cities : []).forEach(item => {
+        const code = String(item.country || 'unknown');
+        if (!countries.has(code)) countries.set(code, {count: '—', cities: []});
+        countries.get(code).cities.push(item);
+    });
+    let names;
+    try { names = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (_) {}
+    [...countries.entries()].sort((a,b) => (Number(b[1].count)||0)-(Number(a[1].count)||0)).forEach(([code, info]) => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        let name = code === 'XX' || code === 'unknown' ? 'Pays inconnu' : code;
+        if (names && /^[A-Z]{2}$/.test(code) && code !== 'XX') name = names.of(code) || code;
+        const label = document.createElement('span');
+        label.textContent = name;
+        const count = document.createElement('strong');
+        count.textContent = info.count;
+        summary.append(label, count);
+        details.append(summary);
+        info.cities.sort((a,b) => Number(b.devices)-Number(a.devices)).forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'city-row';
+            const city = document.createElement('span');
+            city.textContent = !item.city || item.city === 'unknown' ? 'Ville inconnue' : item.city;
+            const n = document.createElement('strong');
+            n.textContent = item.devices;
+            row.append(city,n);
+            details.append(row);
         });
-
-        const grid = document.createElement('div');
-
-        grid.style.cssText =
-            'display:grid;' +
-            'grid-template-columns:repeat(auto-fit,minmax(120px,1fr));' +
-            'gap:18px;' +
-            'margin-top:12px;' +
-            'text-align:left;';
-
-        const countryNames = new Intl.DisplayNames(
-            ['fr'], { type: 'region' }
-        );
-
-        const sortedCountries = [...grouped.entries()]
-            .sort(function(a, b) {
-
-                const total = function(items) {
-                    return items.reduce(function(sum, item) {
-                        return sum + (Number(item.devices) || 0);
-                    }, 0);
-                };
-
-                return total(b[1]) - total(a[1]);
-            });
-
-        sortedCountries.forEach(function(entry) {
-
-            const country = entry[0];
-            const items = entry[1];
-
-            const column = document.createElement('div');
-
-            const heading = document.createElement('div');
-
-            const countryName = /^[A-Z]{2}$/.test(country)
-                ? countryNames.of(country)
-                : 'Pays inconnu';
-
-            heading.textContent = countryName;
-
-            heading.style.cssText =
-                'font-weight:bold;' +
-                'color:#1f3f8f;' +
-                'border-bottom:1px solid #dce2e8;' +
-                'padding-bottom:5px;' +
-                'margin-bottom:6px;';
-
-            column.appendChild(heading);
-
-            items.sort(function(a, b) {
-                return Number(b.devices) - Number(a.devices);
-            });
-
-            items.forEach(function(item) {
-
-                const row = document.createElement('div');
-
-                row.style.cssText =
-                    'display:flex;' +
-                    'justify-content:space-between;' +
-                    'gap:8px;' +
-                    'padding:3px 0;';
-
-                const name = document.createElement('span');
-
-                name.textContent =
-                    !item.city || item.city === 'unknown'
-                    ? 'Ville inconnue'
-                    : String(item.city);
-
-                const count = document.createElement('strong');
-                count.textContent = item.devices;
-
-                row.appendChild(name);
-                row.appendChild(count);
-                column.appendChild(row);
-            });
-
-            grid.appendChild(column);
-        });
-
-        if (cities.length) {
-            citiesElement.appendChild(grid);
-        } else {
-            const empty = document.createElement('div');
-            empty.textContent = 'Aucune donnée disponible';
-            citiesElement.appendChild(empty);
+        if (!info.cities.length) {
+            const empty = document.createElement('p');
+            empty.className = 'note';
+            empty.textContent = 'Aucune ville disponible';
+            details.append(empty);
         }
-    }
+        geo.append(details);
+    });
+    if (!countries.size) geo.textContent = 'Aucune donnée disponible';
 
     displayDistribution('languagesStats', data.languages, 'language');
 
@@ -627,7 +288,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 
         const bars = document.createElement('div');
         bars.style.cssText =
-            'display:flex;align-items:flex-end;gap:3px;' +
+            'display:flex;align-items:flex-end;gap:2px;' +
             'height:130px;border-bottom:1px solid #c9d3e0;';
 
         days.forEach(function(day) {
@@ -673,7 +334,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 
 
         // Afficher la valeur au-dessus de chaque barre non nulle.
-        bars.style.height = '152px';
+        bars.style.height = '126px';
         bars.style.paddingTop = '22px';
 
         days.forEach(function(day, index) {
@@ -688,7 +349,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
             countLabel.style.cssText =
                 'position:absolute;left:50%;transform:translateX(-50%);' +
                 'bottom:calc(' + Math.max(4, value / maximum * 100) +
-                '% + 4px);font-size:11px;font-weight:bold;' +
+                '% + 4px);font-size:10px;font-weight:bold;' +
                 'color:#1f3f8f;white-space:nowrap;';
 
             column.appendChild(countLabel);
@@ -701,7 +362,7 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 
 })
 .catch(function() {
-    ['countriesStats', 'languagesStats', 'deviceTypesStats']
+    ['citiesStats', 'languagesStats', 'deviceTypesStats', 'activityChart']
         .forEach(function(id) {
             const element = document.getElementById(id);
             if (element) {
@@ -711,7 +372,5 @@ fetch('https://voxhelp-stats.wwinfried.workers.dev/activity-summary')
 });
 
 </script>
-
-
 </body>
 </html>
