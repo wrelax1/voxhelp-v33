@@ -2673,8 +2673,121 @@
 
 </div>
 
+
+<!-- VOXHELP — DIAGNOSTIC TEMPORAIRE P12 -->
+
+<script>
+(function () {
+
+    const logo = document.querySelector(".home-brand-logo");
+
+    if (!logo) return;
+
+    let taps = 0;
+    let lastTap = 0;
+
+    logo.addEventListener("click", async function () {
+
+        const now = Date.now();
+
+        if (now - lastTap > 1500) taps = 0;
+
+        lastTap = now;
+        taps++;
+
+        if (taps < 5) return;
+
+        taps = 0;
+
+        try {
+
+            const today = new Date().toISOString().slice(0, 10);
+
+            const standalone =
+                window.matchMedia("(display-mode: standalone)").matches;
+
+            const fullscreen =
+                window.matchMedia("(display-mode: fullscreen)").matches;
+
+            const minimalUI =
+                window.matchMedia("(display-mode: minimal-ui)").matches;
+
+            const installed =
+                standalone || navigator.standalone === true;
+
+            const cacheNames = "caches" in window
+                ? await caches.keys()
+                : [];
+
+            const voxhelpCaches = cacheNames.filter(function (name) {
+                return name.startsWith("voxhelp33");
+            });
+
+            const lines = [
+                "VOXHELP — DIAGNOSTIC P12",
+                "",
+                "HTML : P12",
+                "Chemin : " + location.pathname,
+                "Standalone : " + standalone,
+                "Fullscreen : " + fullscreen,
+                "Minimal UI : " + minimalUI,
+                "Installed : " + installed,
+                "Internet : " + navigator.onLine,
+                "",
+                "Caches :",
+                voxhelpCaches.join("\n") || "Aucun",
+                "",
+                "SW controller : " +
+                    (navigator.serviceWorker?.controller
+                        ? "OUI"
+                        : "NON"),
+                "",
+                "Date UTC : " + today,
+                "",
+                "Dernier jour PWA : " +
+                    (localStorage.getItem(
+                        "voxhelp-activity-day-installed-v1"
+                    ) || "Aucun"),
+                "",
+                "Dernier jour navigateur : " +
+                    (localStorage.getItem(
+                        "voxhelp-activity-day-browser-v1"
+                    ) || "Aucun"),
+                "",
+                "Ancienne cle journaliere : " +
+                    (localStorage.getItem(
+                        "voxhelp-activity-day-v1"
+                    ) || "Aucune"),
+                "",
+                "Identifiant activite : " +
+                    (localStorage.getItem(
+                        "voxhelp-activity-device-v1"
+                    ) ? "Present" : "Absent"),
+                "",
+                "Crypto SHA-256 : " +
+                    Boolean(window.crypto?.subtle),
+                "Crypto UUID : " +
+                    Boolean(window.crypto?.randomUUID)
+            ];
+
+            alert(lines.join("\n"));
+
+        } catch (error) {
+
+            alert("Diagnostic P12 : " + error.message);
+
+        }
+
+    });
+
+})();
+</script>
+
+<!-- FIN DU DIAGNOSTIC TEMPORAIRE P12 -->
+
 <script>
 // VOXHELP — STATISTIQUES D'UTILISATION
+
 (async function () {
     const isProduction =
         location.origin === "https://wrelax1.github.io" &&
